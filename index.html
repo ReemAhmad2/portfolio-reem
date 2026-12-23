@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reem Ahmad | Full-Stack Developer</title>
+<meta name="claude:search" content="A lively light-blue developer portfolio. The hero has a transparent cutout portrait standing on the bottom edge, floating technology chips around it, a typing headline and an open-for-work badge. Below are a scrolling tech strip, an animated code card, skill cards, three projects (MyNursery, Taif and iEdu) with a gallery of app screens and the admin dashboard, and a contact block with a copy-email button. Also known as a personal web developer site.">
+<meta name="description" content="Reem Ahmad, Full-Stack Developer. React, Vue.js, Next.js, Laravel and React Native.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2f6fa3;--accent-d:#245a87;--baby:#c9e4f7;--baby-d:#8cc3ea;--ink:#1f3550;--bg:#fff;--bg2:#eef6fc;--line:#d3e5f2;--text:#1f3550;--muted:#5a7390;--f:"Poppins",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.75 var(--f);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
+@media (max-width:860px){.wrap{width:calc(100% - 40px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,#dceefb 0%,#c9e4f7 55%,#b7d9f2 100%)}
+.top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px max(32px,calc((100% - 1100px)/2))}
+.logo{font:700 38px/1 "Caveat",cursive;color:var(--ink);text-decoration:none}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:500}
+.menu a{text-decoration:none;color:var(--ink);opacity:.8}
+.menu a:hover{opacity:1;color:var(--accent)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:end;min-height:min(100svh,880px)}
+.copy{align-self:center;padding:130px 0 90px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 12px;font-size:13px;font-weight:500;box-shadow:0 6px 20px rgba(47,111,163,.14)}
+.pulse{width:9px;height:9px;border-radius:50%;background:#25b06b;position:relative}
+.pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #25b06b;opacity:0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.copy h1{font:700 clamp(46px,7vw,84px)/1.02 var(--f);letter-spacing:-.03em;margin:22px 0 0;color:var(--ink)}
+.copy .role{font:500 clamp(18px,2.2vw,24px)/1.3 var(--f);color:var(--accent);margin:10px 0 0}
+.type{font:500 clamp(16px,1.9vw,20px)/1.5 var(--mono);margin:22px 0 0;color:var(--ink);min-height:1.6em}
+.type .w{background:#fff;padding:2px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(47,111,163,.12)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.copy .bio{max-width:46ch;margin:20px 0 0;color:#3f5a75;font-size:15.5px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{font:500 14px var(--f);padding:12px 28px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;cursor:pointer;display:inline-block;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{background:rgba(47,111,163,.1);transform:translateY(-2px)}
+.btn.fill{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(47,111,163,.3)}
+.btn.fill:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.stage{position:relative;align-self:end;display:flex;justify-content:center}
+.me{display:block;height:min(80svh,700px);width:auto;max-width:none;filter:drop-shadow(0 18px 28px rgba(31,53,80,.18));animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.chip{position:absolute;z-index:3;background:#fff;color:var(--ink);font:500 13px/1 var(--f);padding:10px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(47,111,163,.2);display:flex;align-items:center;gap:8px;white-space:nowrap;opacity:0;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) forwards,bob 5s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .6s)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.chip:nth-of-type(even){animation-duration:.6s,6.2s}
+@media (max-width:860px){
+ .top{padding:16px 20px}
+ .logo{font-size:32px}
+ .menu{gap:16px;font-size:13px;font-weight:600}
+ .hero-in{grid-template-columns:1fr;min-height:0;gap:0}
+ .copy{padding:84px 0 28px}
+ .copy .bio{font-size:15px}
+ .btns{gap:10px}
+ .btns .btn{flex:1;text-align:center;padding:12px 14px}
+ .me{width:min(92%,390px);height:auto}
+ .chip{font-size:11.5px;padding:8px 12px}
+}
+@media (max-width:380px){.menu{gap:11px;font-size:12px}}
+</style>
+<header class="hero">
+ <div class="top">
+  <a class="logo" href="#top" aria-label="Reem Ahmad, home">Reem</a>
+  <nav class="menu" aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+ </div>
+ <div class="wrap hero-in" id="top">
+  <div class="copy">
+   <span class="badge"><span class="pulse"></span>Open for freelance work</span>
+   <h1>Reem Ahmad</h1>
+   <p class="role">Full-Stack Developer</p>
+   <p class="type" aria-live="off">I build <span class="w" id="word">web apps</span><span class="caret"></span></p>
+   <p class="bio">Laravel and Vue at the core, full stack around it. I build the apps people use and the systems behind them, and you can see real products I shipped below, with screens you can open and explore.</p>
+   <div class="btns"><a class="btn fill" href="#work">View my work</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <div class="stage">
+   <img class="me" src="reem-cutout.webp" alt="Portrait of Reem Ahmad with long curly dark hair, wearing a black blazer" width="901" height="1105">
+   <span class="chip" style="--d:.7s;--c:#61dafb;left:2%;top:16%"><i></i>React</span>
+   <span class="chip" style="--d:.9s;--c:#42b883;right:0;top:9%"><i></i>Vue.js</span>
+   <span class="chip" style="--d:1.1s;--c:#1f3550;left:-4%;top:42%"><i></i>Next.js</span>
+   <span class="chip" style="--d:1.3s;--c:#f9322c;right:-3%;top:36%"><i></i>Laravel</span>
+   <span class="chip" style="--d:1.5s;--c:#7a5af8;left:3%;top:66%"><i></i>React Native</span>
+   <span class="chip" style="--d:1.7s;--c:#f29111;right:1%;top:62%"><i></i>MySQL</span>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- MARQUEE -->
+<style>
+.strip{background:var(--accent);color:#fff;overflow:hidden;padding:16px 0;white-space:nowrap}
+.track{display:inline-flex;gap:0;animation:slide 28s linear infinite}
+.track span{font:500 18px var(--f);padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--baby)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip{white-space:normal;text-align:center}.track{flex-wrap:wrap;justify-content:center;gap:4px 0}.track .dup{display:none}}
+</style>
+<div class="strip" aria-hidden="true"><div class="track">
+ <span>React</span><span>Vue.js</span><span>Next.js</span><span>Laravel</span><span>React Native</span><span>MySQL</span><span>API development</span>
+ <span class="dup">React</span><span class="dup">Vue.js</span><span class="dup">Next.js</span><span class="dup">Laravel</span><span class="dup">React Native</span><span class="dup">MySQL</span><span class="dup">API development</span>
+</div></div>
+
+<!-- ABOUT -->
+<style>
+section{padding:96px 0}
+.t{font:600 clamp(28px,3.6vw,40px)/1.2 var(--f);margin:0 0 12px}
+.t::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--baby-d);margin-top:14px;transition:width .8s .2s}
+.js .t.rv::after{width:0}.js .t.rv.in::after{width:54px}
+.lead{color:var(--muted);max-width:56ch;margin:20px 0 0}
+.alt{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.quote{border-left:4px solid var(--baby-d);padding:4px 0 4px 20px;font-size:18px;line-height:1.6;font-weight:500;margin:30px 0 0}
+.code{background:#16283d;border-radius:18px;box-shadow:0 24px 50px rgba(31,53,80,.25);overflow:hidden;font:400 14px/1.8 var(--mono);color:#e6f0fa}
+.code .bar{display:flex;gap:7px;align-items:center;padding:12px 16px;background:#1d3550}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:#4a6a8c}
+.code .bar span{margin-left:10px;font-size:12px;color:#9db6cf}
+.code pre{margin:0;padding:18px 22px 22px;font:inherit;overflow-x:auto}
+.k{color:#8cc3ea}.s{color:#a7e3c3}.b{color:#ffd58a}.p{color:#7e98b3}.n{color:#f3b6d0}
+.ln{display:block;transition:opacity .4s,transform .4s}
+.js .ln{opacity:0;transform:translateX(-8px)}
+.js .ln.show{opacity:1;transform:none}
+.rv{transition:opacity .7s,transform .7s}
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:860px){section{padding:56px 0}.cols{grid-template-columns:1fr;gap:30px}.t{font-size:28px}.code{font-size:12.5px}.code pre{padding:14px 16px 18px}}
+</style>
+<section id="about">
+ <div class="wrap cols">
+  <div>
+   <h2 class="t rv">About me</h2>
+   <p class="lead rv">My goal is to build working products, not just pages: a parent app and an admin dashboard that talk to each other, an API behind both, and a CMS that lets a team run its own site. Each project below shows the real screens.</p>
+   <p class="quote rv">Good software should feel clear, useful and effortless, for the people who build it and the people who use it.</p>
+  </div>
+  <div class="code rv" id="code" aria-label="A short code snippet describing Reem">
+   <div class="bar"><i></i><i></i><i></i><span>reem.js</span></div>
+<pre><span class="ln"><span class="k">const</span> reem <span class="p">=</span> <span class="p">{</span></span><span class="ln">  role<span class="p">:</span> <span class="s">"Full-Stack Developer"</span><span class="p">,</span></span><span class="ln">  frontend<span class="p">:</span> <span class="p">[</span><span class="s">"React"</span><span class="p">,</span> <span class="s">"Vue.js"</span><span class="p">,</span> <span class="s">"Next.js"</span><span class="p">],</span></span><span class="ln">  backend<span class="p">:</span> <span class="p">[</span><span class="s">"Laravel"</span><span class="p">],</span></span><span class="ln">  mobile<span class="p">:</span> <span class="s">"React Native"</span><span class="p">,</span></span><span class="ln">  database<span class="p">:</span> <span class="s">"MySQL"</span><span class="p">,</span></span><span class="ln">  openToWork<span class="p">:</span> <span class="b">true</span><span class="p">,</span></span><span class="ln"><span class="p">};</span></span></pre>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<style>
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(47,111,163,.16)}
+.card h3{font:600 18px var(--f);margin:0 0 4px;color:var(--accent)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--bg2);border:1px solid var(--baby-d);color:var(--ink);border-radius:999px;padding:3px 14px;font-size:13px}
+.js .grid4 .rv:nth-child(2){transition-delay:.1s}.js .grid4 .rv:nth-child(3){transition-delay:.2s}.js .grid4 .rv:nth-child(4){transition-delay:.3s}.js .grid4 .rv:nth-child(n+5){transition-delay:.1s}
+@media (max-width:960px){.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.grid4{grid-template-columns:1fr;gap:12px;margin-top:28px}.card{padding:20px}.card p{margin-bottom:12px}}
+</style>
+<section id="services">
+ <div class="wrap">
+  <h2 class="t rv">What I can build for you</h2>
+  <p class="lead rv">Every service comes with a working result you can open and try, like the projects below.</p>
+  <div class="grid4">
+   <div class="card rv"><h3>Apps with an admin dashboard</h3><p>The app people use and the panel that runs it</p><div class="tags"><span class="tag">Parent / user app</span><span class="tag">Admin dashboard</span><span class="tag">Roles and permissions</span></div></div>
+   <div class="card rv"><h3>APIs and back end</h3><p>The system behind every screen</p><div class="tags"><span class="tag">Laravel APIs</span><span class="tag">Notifications</span><span class="tag">OTP and payments</span></div></div>
+   <div class="card rv"><h3>Websites with a CMS</h3><p>Sites your team controls on its own</p><div class="tags"><span class="tag">Full content control</span><span class="tag">Custom pages</span><span class="tag">Bootstrap and Blade</span></div></div>
+   <div class="card rv"><h3>Business systems</h3><p>Tools that organise daily work</p><div class="tags"><span class="tag">Dashboards</span><span class="tag">Finance and invoices</span><span class="tag">Multi-user logic</span></div></div>
+  </div>
+ </div>
+</section>
+<section class="alt" id="skills">
+ <div class="wrap">
+  <h2 class="t rv">Skills</h2>
+  <p class="lead rv">The tools I use, how I design, and how I work with clients and teams.</p>
+  <div class="grid4">
+   <div class="card rv"><h3>Front end</h3><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Vue.js</span><span class="tag">React</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div></div>
+   <div class="card rv"><h3>Back end and data</h3><div class="tags"><span class="tag">Laravel</span><span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">Authentication</span></div></div>
+   <div class="card rv"><h3>Design and mobile</h3><div class="tags"><span class="tag">UI / UX</span><span class="tag">Responsive design</span><span class="tag">React Native</span></div></div>
+   <div class="card rv"><h3>How I work</h3><div class="tags"><span class="tag">Requirements analysis</span><span class="tag">Git / GitHub</span><span class="tag">Teamwork</span><span class="tag">Quick learner</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- WORK -->
+<style>
+.proj{display:grid;grid-template-columns:1.1fr .9fr;margin-top:40px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2)}
+.proj-main{padding:40px}
+.proj-main h3{font:700 clamp(30px,4vw,44px)/1.1 var(--f);margin:0}
+.proj-main .kind{color:var(--accent);font-weight:500;font-size:14px;margin:0 0 8px}
+.proj-main p.d{color:#3f5a75;margin:16px 0 0;font-size:15px}
+.feat{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px}
+.feat li::before{content:"\2713";color:var(--accent);font-weight:700;margin-right:10px}
+.js .feat li{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s}
+.js .proj.in .feat li{opacity:1;transform:none}
+.proj.in .feat li:nth-child(2){transition-delay:.08s}.proj.in .feat li:nth-child(3){transition-delay:.16s}.proj.in .feat li:nth-child(4){transition-delay:.24s}.proj.in .feat li:nth-child(5){transition-delay:.32s}.proj.in .feat li:nth-child(6){transition-delay:.4s}.proj.in .feat li:nth-child(7){transition-delay:.48s}
+.proj-side{background:var(--baby);color:var(--ink);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.proj-side dl{margin:0;display:grid;gap:18px}
+.proj-side dt{font-size:12px;font-weight:600;opacity:.7}
+.proj-side dd{margin:2px 0 0;font:600 17px/1.4 var(--f)}
+.soon{margin-top:22px;border:1px dashed #b9d4e8;border-radius:18px;padding:24px 28px;color:var(--muted);font-size:15px}
+.soon b{color:var(--text);font-weight:600}
+@media (max-width:860px){.proj{grid-template-columns:1fr;margin-top:28px}.proj-main,.proj-side{padding:26px 22px}.proj-main h3{font-size:32px}.feat{gap:8px 12px;font-size:13px}.proj-side dl{gap:14px}.proj-side dd{font-size:16px}.soon{padding:20px;font-size:14px}}
+
+.wl{margin-top:22px;border:1px solid var(--line);border-radius:22px;background:#fff;padding:32px 28px 28px;overflow:hidden}
+.wl h3{margin:0 0 6px;font:600 26px/1.25 var(--f);color:var(--ink)}
+.wl>p{margin:0 0 20px;color:var(--muted);font-size:15px;max-width:60ch}
+.wl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.wl-tabs button{font:600 14px var(--f);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.wl-tabs button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wl-tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wl-tabs button:focus-visible,.wl-nav button:focus-visible,.shot:focus-visible{outline:3px solid var(--baby-d);outline-offset:2px}
+.wl-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.wl-row[hidden]{display:none}
+.shot{flex:0 0 auto;width:min(230px,62vw);scroll-snap-align:start;background:none;border:0;padding:0;cursor:zoom-in;text-align:left;font-family:var(--f)}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid #1f3550;background:#eef6fc;box-shadow:0 14px 28px rgba(31,53,80,.16)}
+.shot span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.wl-nav{display:flex;gap:8px;margin-top:6px}
+.wl-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.wl-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
+.lb{position:fixed;inset:0;background:rgba(18,32,48,.82);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.lb.on{display:flex}
+.lb img{max-height:92svh;max-width:92vw;width:auto;border-radius:20px;border:6px solid #1f3550}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+@media (max-width:860px){.wl{padding:24px 18px}.wl h3{font-size:22px}}
+
+.co{margin:14px 0 0;font-size:14px;color:var(--muted)}.co b,.mn-co b{color:var(--ink);font-weight:600}
+.btn-view{margin-top:24px;font:600 15px var(--f);background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}
+.btn-view:hover{background:var(--accent)}
+.btn-view:focus-visible,.mn-bar button:focus-visible{outline:3px solid var(--baby-d);outline-offset:3px}
+.proj{cursor:pointer}
+.mn-peek{flex-direction:row;align-items:flex-end;justify-content:center;gap:0;padding:28px 20px 0;overflow:hidden}
+.mn-peek img{width:34%;height:auto;border-radius:18px 18px 0 0;border:5px solid #1f3550;border-bottom:0;box-shadow:0 12px 24px rgba(31,53,80,.16)}
+.mn-peek img:nth-child(1){transform:translateY(24px) rotate(-4deg);margin-right:-6%}
+.mn-peek img:nth-child(2){z-index:2;transform:translateY(8px)}
+.mn-peek img:nth-child(3){transform:translateY(24px) rotate(4deg);margin-left:-6%}
+.mn{position:fixed;inset:0;background:#fff;z-index:80;overflow-y:auto;overscroll-behavior:contain}
+.mn[hidden]{display:none}
+.mn-bar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 20px}
+.mn-bar button{font:600 15px var(--f);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.mn-body{padding-top:36px;padding-bottom:64px}
+.mn-body .kind{color:var(--accent);font-weight:500;font-size:14px;margin:0 0 8px}
+.mn-body h2{font:700 clamp(36px,6vw,60px)/1.05 var(--f);margin:0;color:var(--ink)}
+.mn-co{margin:10px 0 0;color:var(--muted);font-size:16px}
+.mn-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:36px;margin-top:32px}
+.mn-grid h3{font:600 20px var(--f);margin:0 0 8px;color:var(--ink)}
+.mn-grid p{color:#3f5a75;margin:0 0 26px;max-width:60ch}
+.mn-grid .feat{margin-top:6px}
+.mn-grid .feat li{opacity:1;transform:none}
+.mn-facts{background:var(--baby);border-radius:22px;padding:28px;align-self:start}
+.mn-facts dl{margin:0;display:grid;gap:18px}
+.mn-facts dt{font-size:12px;font-weight:600;opacity:.7}
+.mn-facts dd{margin:2px 0 0;font:600 17px/1.4 var(--f);color:var(--ink)}
+.mn .wl{margin-top:40px}
+@media (max-width:860px){.mn-grid{grid-template-columns:1fr;gap:24px}.mn-peek{padding-top:22px}.mn-body{padding-top:26px}.mn-facts{padding:22px}.mn-bar{padding:10px 14px}}
+.tf-side{align-items:center;justify-content:center;gap:6px;text-align:center}
+.tf-word{font:700 clamp(48px,8vw,84px)/1 var(--f);color:var(--ink)}
+.tf-ar{font:700 clamp(32px,5vw,52px)/1.2 var(--f);color:var(--accent)}
+.proj+.proj{margin-top:22px}
+@media (max-width:860px){.tf-side{padding:34px 22px}}
+.t,.proj-main h3,.mn-body h2,.mn-grid h3,.wl h3{font-family:"Caveat",cursive;font-weight:700;letter-spacing:0}
+.t{font-size:clamp(42px,5.4vw,60px);line-height:1.05}
+.proj-main h3{font-size:clamp(46px,6vw,64px);line-height:1}
+.mn-body h2{font-size:clamp(56px,9vw,92px);line-height:1}
+.mn-grid h3{font-size:32px;line-height:1.1;margin-bottom:6px}
+.wl h3{font-size:36px;line-height:1.1}
+.tf-word{font-family:"Caveat",cursive;font-size:clamp(70px,11vw,120px)}
+.sub{margin:0 0 4px;color:var(--muted);font-size:16px;max-width:56ch}
+.co{display:inline-block;margin-top:16px;padding:7px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}
+.mn-co{display:inline-block;margin-top:12px;padding:7px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px}
+@media (max-width:860px){.proj-main h3{font-size:48px}.wl h3{font-size:30px}.mn-grid h3{font-size:28px}}
+.tf-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:2px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tf-row[hidden]{display:none}
+.tfg .shot{width:auto}
+.tfg .shot img{width:auto;height:470px}
+@media (max-width:860px){.tfg .shot img{height:400px}}
+.tfg .shot img{border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 12px 18px rgba(31,53,80,.2))}
+.tfg .wl-nav{margin-top:2px}
+.tf-peek img{border:0;border-radius:0;filter:drop-shadow(0 12px 18px rgba(31,53,80,.22))}
+.tf-peek img:nth-child(1){margin-right:-8%}.tf-peek img:nth-child(3){margin-left:-8%}
+.bro-side{padding:26px 22px 0;align-items:flex-end;justify-content:center;overflow:hidden}
+.bro{background:#fff;border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 14px 28px rgba(31,53,80,.16);width:100%}
+.bro-side .bro{border-bottom:0}
+.bro-bar{height:26px;background:#e8f1f8;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bro-bar i{width:9px;height:9px;border-radius:50%;background:#b9d3e6;display:block}
+.bro img{display:block;width:100%;height:auto}
+.bro-t{font:600 15px var(--f);color:var(--ink);margin:22px 0 10px}
+.bro-big{border-radius:14px;border-bottom:1px solid var(--line)}
+.bro-scroll{height:560px;overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.bro-scroll:focus-visible{outline:3px solid var(--baby-d);outline-offset:-3px}
+@media (max-width:860px){.bro-scroll{height:440px}.bro-side{padding:22px 16px 0}}
+</style>
+<section id="work">
+ <div class="wrap">
+  <h2 class="t rv">Projects</h2>
+  <p class="sub rv">Real products I built with companies. Open any project to explore its screens, from the app to the admin dashboard.</p>
+  <article class="proj rv" id="mn-card">
+   <div class="proj-main">
+    <p class="kind">Childcare platform: parent app and admin app</p>
+    <h3>MyNursery</h3>
+    <p class="d">A platform for childcare. Parents follow their child's day in their own app, while the nursery runs everything from a separate admin app.</p>
+    <p class="co">Developed at <b>Bright Volcano</b></p>
+    <button class="btn-view" id="mn-open" type="button" aria-haspopup="dialog">View project details <span aria-hidden="true">&rarr;</span></button>
+   </div>
+   <div class="proj-side mn-peek" aria-hidden="true">
+    <img src="shots-a1.webp" alt="" loading="lazy" width="720" height="1498"><img src="shots-s2.webp" alt="" loading="lazy" width="720" height="1480"><img src="shots-s4.webp" alt="" loading="lazy" width="720" height="1480">
+   </div>
+  </article>
+  <article class="proj rv" id="tf-card">
+   <div class="proj-main">
+    <p class="kind">Platform for children with autism: doctor app and parent app</p>
+    <h3>Taif</h3>
+    <p class="d">A platform made for children with autism and their families. Doctors have their own app, parents have theirs, with activities, videos and a community.</p>
+    <p class="co"><b>Graduation project</b>, built with a team</p><br>
+    <button class="btn-view" id="tf-open" type="button" aria-haspopup="dialog">View project details <span aria-hidden="true">&rarr;</span></button>
+   </div>
+   <div class="proj-side mn-peek tf-peek" aria-hidden="true"><img src="shots-taif-f6.webp" alt="" loading="lazy" width="722" height="1564"><img src="shots-taif-f5.webp" alt="" loading="lazy" width="786" height="1704"><img src="shots-taif-f4.webp" alt="" loading="lazy" width="786" height="1704"></div>
+  </article>
+  <article class="proj rv" id="ie-card">
+   <div class="proj-main">
+    <p class="kind">Scholarship website with a built-in CMS</p>
+    <h3>iEdu</h3>
+    <p class="d">A platform for students looking for scholarships in Turkey, with a CMS that lets the team control the whole website.</p>
+    <p class="co">Built for <b>Mermez Digital Solutions</b>, Turkey</p><br>
+    <button class="btn-view" id="ie-open" type="button" aria-haspopup="dialog">View project details <span aria-hidden="true">&rarr;</span></button>
+   </div>
+   <div class="proj-side bro-side" aria-hidden="true"><div class="bro"><div class="bro-bar"><i></i><i></i><i></i></div><img src="shots-iedu-top.webp" alt="" loading="lazy" width="900" height="558"></div></div>
+  </article>
+  <div class="soon rv"><b>More projects coming soon.</b> Work in React, Next.js and React Native will be added here.</div>
+ </div>
+</section>
+<div class="mn" id="mn" role="dialog" aria-modal="true" aria-labelledby="mn-title" hidden>
+ <div class="mn-bar"><button type="button" id="mn-close">&larr; Back to portfolio</button></div>
+ <div class="wrap mn-body">
+  <p class="kind">Childcare platform: parent app and admin app</p>
+  <h2 id="mn-title">MyNursery</h2>
+  <p class="mn-co">Developed at <b>Bright Volcano</b></p>
+  <div class="mn-grid">
+   <div>
+    <h3>The goal</h3>
+    <p>MyNursery is a platform for childcare. Parents follow their child's day through a dedicated parent app, and the nursery management has its own admin app. Notifications make sure everything is tracked moment by moment, including trips and events.</p>
+    <h3>What it does</h3>
+    <ul class="feat"><li>Real-time chat</li><li>Notifications</li><li>Invoices and finance</li><li>Assessments</li><li>Daily tracking</li><li>Events</li><li>Trips</li><li>Attendance</li><li>Parent app and admin app</li><li>AI writing assistant</li></ul>
+   </div>
+   <aside class="mn-facts"><dl>
+    <div><dt>Company</dt><dd>Bright Volcano</dd></div>
+    <div><dt>My role</dt><dd>Full-stack developer</dd></div>
+    <div><dt>Apps</dt><dd>Parent app and admin app</dd></div>
+    <div><dt>Used by</dt><dd>Real nurseries</dd></div>
+   </dl></aside>
+  </div>
+  <div class="wl" id="wl">
+   <h3>App screens</h3>
+   <p>Screens from the parent app and the admin dashboard that staff use every day.</p>
+   <div class="wl-tabs" role="tablist" aria-label="Nursery brand themes">
+    <button role="tab" aria-selected="true" data-t="blue"><i style="background:#8cc3ea"></i>Chez moi</button>
+    <button role="tab" aria-selected="false" data-t="red"><i style="background:#e5121b"></i>Le Cocon</button>
+    <button role="tab" aria-selected="false" data-t="purple"><i style="background:#8a1c8f"></i>Campus des Pocus</button>
+   <button role="tab" aria-selected="false" data-t="admin"><i style="background:#fdb913"></i>Admin dashboard</button>
+   </div>
+   <div class="wl-row" data-p="blue">
+    <button class="shot" data-i="2"><img src="shots-s2.webp" alt="Parent app home screen with a blue header and a quick access grid" loading="lazy" width="720" height="1480"><span>Home</span></button>
+    <button class="shot" data-i="1"><img src="shots-s1.webp" alt="Supplies screen in a nursery app with a soft blue and pink theme" loading="lazy" width="720" height="1480"><span>Supplies</span></button>
+    <button class="shot" data-i="6"><img src="shots-s6.webp" alt="Calendar and agenda screen with events, holidays and adaptation tabs" loading="lazy" width="720" height="1480"><span>Agenda</span></button>
+   </div>
+   <div class="wl-row" data-p="red" hidden>
+    <button class="shot" data-i="4"><img src="shots-s4.webp" alt="Home screen of the same app branded in red, showing today's summary" loading="lazy" width="720" height="1480"><span>Home</span></button>
+    <button class="shot" data-i="3"><img src="shots-s3.webp" alt="Agenda screen with holidays in the red brand theme" loading="lazy" width="720" height="1480"><span>Agenda</span></button>
+   </div>
+   <div class="wl-row" data-p="purple" hidden>
+    <button class="shot" data-i="8"><img src="shots-s8.webp" alt="Today screen in the purple brand theme" loading="lazy" width="720" height="1480"><span>Today</span></button>
+    <button class="shot" data-i="7"><img src="shots-s7.webp" alt="Health screen with temperature tracking in the purple theme" loading="lazy" width="720" height="1480"><span>Health</span></button>
+    <button class="shot" data-i="5"><img src="shots-s5.webp" alt="Agenda screen with events in the purple theme" loading="lazy" width="720" height="1480"><span>Agenda</span></button>
+   </div>
+   <div class="wl-row" data-p="admin" hidden>
+    <button class="shot" data-i="a1"><img src="shots-a1.webp" alt="MyNursery admin home with quick actions and children present today" loading="lazy" width="720" height="1498"><span>Home</span></button>
+    <button class="shot" data-i="a2"><img src="shots-a2.webp" alt="Admin list of children with class filters" loading="lazy" width="720" height="1498"><span>Children</span></button>
+    <button class="shot" data-i="a3"><img src="shots-a3.webp" alt="Admin daily care screen with attendance, food, sleep and more" loading="lazy" width="720" height="1498"><span>Daily care</span></button>
+    <button class="shot" data-i="a4"><img src="shots-a4.webp" alt="Admin invoices screen with outstanding and overdue totals" loading="lazy" width="720" height="1498"><span>Finance</span></button>
+    <button class="shot" data-i="a5"><img src="shots-a5.webp" alt="Admin inbox with parent, staff and teacher chats" loading="lazy" width="720" height="1498"><span>Inbox</span></button>
+    <button class="shot" data-i="a6"><img src="shots-a6.webp" alt="Admin calendar with meetings, calls and follow-ups" loading="lazy" width="720" height="1498"><span>Calendar</span></button>
+   </div>
+   <div class="wl-nav"><button id="wl-prev" aria-label="Previous screens">&larr;</button><button id="wl-next" aria-label="Next screens">&rarr;</button></div>
+   <p class="wl-note">Names and personal details in the screenshots are blurred. Tap a screen to enlarge it.</p>
+  </div>
+
+ </div>
+</div>
+  <div class="mn" id="tf" role="dialog" aria-modal="true" aria-labelledby="tf-title" hidden>
+ <div class="mn-bar"><button type="button" id="tf-close">&larr; Back to portfolio</button></div>
+ <div class="wrap mn-body">
+  <p class="kind">Platform for children with autism: doctor app and parent app</p>
+  <h2 id="tf-title">Taif</h2>
+  <p class="mn-co"><b>Graduation project</b>, built with a team</p>
+  <div class="mn-grid">
+   <div>
+    <h3>The goal</h3>
+    <p>Taif is a platform made for children with autism and their families. Doctors use their own app to guide each child, and parents use a parent app to follow the activities the doctor sets, with clear steps to apply with their child. A community and videos support families along the way.</p>
+    <h3>What it does</h3>
+    <ul class="feat"><li>Doctor app</li><li>Parent app</li><li>Activities set by doctors</li><li>Step-by-step guidance for each activity</li><li>Educational videos</li><li>Community for parents</li></ul>
+   </div>
+   <aside class="mn-facts"><dl>
+    <div><dt>Type</dt><dd>Graduation project, built with a team</dd></div>
+    <div><dt>My role</dt><dd>Backend developer</dd></div>
+    <div><dt>Made for</dt><dd>Children with autism and their families</dd></div>
+    <div><dt>Apps</dt><dd>Doctor app and parent app</dd></div>
+   </dl></aside>
+  </div>
+  <div class="wl tfg" id="tfg">
+   <h3>App screens</h3>
+   <p>Screens from the Taif parent and child app. Tap a screen to enlarge it.</p>
+   <div class="tf-row" id="tfr1">
+    <button class="shot" data-i="f1"><img src="shots-taif-f1.webp" alt="Taif splash screen with the logo" loading="lazy" width="786" height="1704"><span>Splash</span></button>
+    <button class="shot" data-i="f2"><img src="shots-taif-f2.webp" alt="Onboarding screen: your task schedule" loading="lazy" width="786" height="1704"><span>Onboarding</span></button>
+    <button class="shot" data-i="f3"><img src="shots-taif-f3.webp" alt="Sign in screen" loading="lazy" width="786" height="1704"><span>Sign in</span></button>
+    <button class="shot" data-i="f5"><img src="shots-taif-f5.webp" alt="Home with the treatment plan, articles and latest questions" loading="lazy" width="786" height="1704"><span>Home</span></button>
+    <button class="shot" data-i="f4"><img src="shots-taif-f4.webp" alt="Diagnosis tests for sight, hearing, movement and behaviour" loading="lazy" width="786" height="1704"><span>Diagnosis</span></button>
+    <button class="shot" data-i="f6"><img src="shots-taif-f6.webp" alt="Treatment screen with personalised plans for each skill" loading="lazy" width="786" height="1704"><span>Treatment</span></button>
+    <button class="shot" data-i="f9"><img src="shots-taif-f9.webp" alt="Daily plan with the exercises for the day" loading="lazy" width="786" height="1704"><span>Daily plan</span></button>
+    <button class="shot" data-i="f7"><img src="shots-taif-f7.webp" alt="Learning categories and articles" loading="lazy" width="786" height="1704"><span>Learning</span></button>
+    <button class="shot" data-i="f8"><img src="shots-taif-f8.webp" alt="Games list with a feelings game" loading="lazy" width="786" height="1704"><span>Games</span></button>
+    <button class="shot" data-i="f10"><img src="shots-taif-f10.webp" alt="Mood check after finishing an activity" loading="lazy" width="786" height="1704"><span>Mood check</span></button>
+    <button class="shot" data-i="f11"><img src="shots-taif-f11.webp" alt="Weekly report introduction" loading="lazy" width="786" height="1704"><span>Weekly report</span></button>
+    <button class="shot" data-i="f12"><img src="shots-taif-f12.webp" alt="Child profile with height, age and weight" loading="lazy" width="786" height="1704"><span>Profile</span></button>
+   </div>
+   <div class="wl-nav"><button type="button" id="tf-prev" aria-label="Previous screens">&larr;</button><button type="button" id="tf-next" aria-label="Next screens">&rarr;</button></div>
+  </div>
+ </div>
+</div>
+<div class="mn" id="ie" role="dialog" aria-modal="true" aria-labelledby="ie-title" hidden>
+ <div class="mn-bar"><button type="button" id="ie-close">&larr; Back to portfolio</button></div>
+ <div class="wrap mn-body">
+  <p class="kind">Scholarship website with a built-in CMS</p>
+  <h2 id="ie-title">iEdu</h2>
+  <p class="mn-co">Built for <b>Mermez Digital Solutions</b>, Turkey</p>
+  <div class="mn-grid">
+   <div>
+    <h3>The goal</h3>
+    <p>iEdu is a platform for students who want to study in Turkey on a scholarship. It was built as a private product for a Turkish company, with a CMS at its core, so the team can control the whole website and everything on it from one place, backed by its own backend.</p>
+    <h3>What it does</h3>
+    <ul class="feat"><li>Scholarships for students in Turkey</li><li>Built-in CMS</li><li>Full control of the website</li><li>Backend system</li></ul>
+   </div>
+   <aside class="mn-facts"><dl>
+    <div><dt>Type</dt><dd>Website</dd></div>
+    <div><dt>Company</dt><dd>Mermez Digital Solutions, Turkey</dd></div>
+    <div><dt>Made for</dt><dd>Students looking for scholarships in Turkey</dd></div>
+    <div><dt>Status</dt><dd>In progress</dd></div>
+   </dl></aside>
+  </div>
+  <div class="wl bro-wrap">
+   <h3>Website preview</h3>
+   <p>Pages from the iEdu website. Scroll inside each window to see the whole page.</p>
+   <h4 class="bro-t">Home page</h4>
+   <div class="bro bro-big"><div class="bro-bar"><i></i><i></i><i></i></div><div class="bro-scroll" tabindex="0" role="region" aria-label="Scrollable preview of the iEdu home page"><img src="shots-iedu-home.webp" alt="Full iEdu home page: search for universities, why choose iEdu, top universities in Turkey, majors, packages, services, testimonials and contact form" loading="lazy" width="1100" height="4943"></div></div>
+   <h4 class="bro-t">Services page</h4>
+   <div class="bro bro-big"><div class="bro-bar"><i></i><i></i><i></i></div><div class="bro-scroll" tabindex="0" role="region" aria-label="Scrollable preview of the iEdu services page"><img src="shots-iedu-services.webp" alt="iEdu services page: list of services, silver, golden and diamond packages, and how the process works in five steps" loading="lazy" width="1100" height="3610"></div></div>
+  </div>
+ </div>
+</div>
+<div class="lb" id="lb" aria-modal="true" role="dialog" aria-label="Screenshot"><button id="lb-x" aria-label="Close">&times;</button><img id="lb-img" alt=""></div>
+
+
+<!-- CONTACT -->
+<style>
+.contact{text-align:center;background:var(--baby);color:var(--ink)}
+.contact .t::after{margin-inline:auto;background:var(--accent)}
+.contact p{max-width:50ch;margin:18px auto 0;font-size:17px}
+.addr{display:inline-block;margin-top:28px;font:600 clamp(18px,3vw,28px) var(--f);word-break:break-all;color:var(--ink)}
+.contact .btns{justify-content:center}
+.contact .btn{border-color:var(--accent);color:var(--accent-d);background:rgba(255,255,255,.55)}
+.contact .btn:hover{background:#fff}
+.contact .btn.fill{background:var(--accent);color:#fff}
+.contact .btn.fill:hover{background:var(--accent-d)}
+.phone{margin:14px auto 0!important;font-size:15px!important}.phone a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.btn.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.toast{min-height:1.6em;margin-top:12px;font-size:14px;font-weight:500}
+.foot{background:var(--bg);border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:520px){.contact .btns{flex-direction:column}.contact .btn{width:100%;text-align:center}.contact p{font-size:16px}}
+</style>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2 class="t rv">Have a project in mind?</h2>
+  <p class="rv">I'm open to freelance projects and collaborations. Send me an email with what you want to build.</p>
+  <a class="addr rv" href="mailto:eng.reem.n.ahmad@gmail.com">eng.reem.n.ahmad@gmail.com</a>
+  <p class="phone rv">WhatsApp or call: <a href="tel:+96170578475">+961 70 578 475</a></p>
+  <div class="btns rv"><a class="btn fill" href="mailto:eng.reem.n.ahmad@gmail.com">Contact me</a><a class="btn wa" href="https://wa.me/96170578475" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><button class="btn" type="button" id="copy">Copy email</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; <span id="year"></span> Reem Ahmad</span><span>Full-Stack Developer</span></div></footer>
+
+
+<style>
+
+.tabs{display:flex;gap:6px;padding:10px 14px 0;background:#fff}
+.tabb{flex:1;border:0;background:var(--bg2);color:var(--muted);font:500 13px var(--f);padding:8px 6px;border-radius:10px;cursor:pointer}
+.tabb.on{background:var(--accent);color:#fff}
+.pane{display:none}.pane.show{display:block}
+.chat-log{display:flex;flex-direction:column;gap:8px;max-height:230px;overflow:auto;padding:2px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55}
+.msg.bot{background:var(--bg2);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.msg[dir=rtl]{text-align:right}
+.dots{display:inline-flex;gap:4px;padding:3px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.chip2{border:1px solid var(--baby-d);background:#fff;color:var(--ink);font:400 12.5px var(--f);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip2:hover{background:var(--bg2)}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;min-width:0;font:400 14px var(--f);padding:10px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.chat-form button{width:42px;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;font-size:15px}
+.note{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;font-family:var(--f)}
+.fab-btn{width:60px;height:60px;border-radius:50%;border:0;background:#25d366;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px rgba(20,90,50,.38);position:relative;transition:transform .2s}
+.fab-btn:hover{transform:scale(1.07)}
+.fab-btn svg{width:30px;height:30px}
+.fab-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:fabping 2.4s ease-out infinite;pointer-events:none}
+@keyframes fabping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.fab.open .fab-btn::after{display:none}
+.panel{position:absolute;right:0;bottom:76px;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(31,53,80,.3);overflow:hidden;transform-origin:bottom right;opacity:0;transform:scale(.92) translateY(10px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.fab.open .panel{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.panel-head{background:var(--baby);padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.panel-head b{display:block;font:600 17px/1.3 var(--f);color:var(--ink)}
+.panel-head span{font-size:13px;color:var(--muted)}
+.panel-x{border:0;background:rgba(255,255,255,.7);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;color:var(--ink)}
+.panel-body{padding:14px 16px 16px;max-height:min(70svh,520px);overflow:auto}
+.pl{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;font-size:14.5px;font-weight:500;background:var(--bg2);margin-bottom:8px;color:var(--ink)}
+.pl:hover{background:#e0eefa}
+.pl svg{width:20px;height:20px;flex:0 0 20px}
+.pl.g{background:#25d366;color:#fff}.pl.g:hover{background:#1fbd5b}
+.pl small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.meet{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.meet h4{font:600 15px var(--f);margin:0 0 10px;color:var(--ink)}
+.meet label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
+.meet input,.meet select{width:100%;font:400 14px var(--f);padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.meet .send{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding:11px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:14px}
+.meet .send:hover{background:var(--accent-d)}
+.meet .send svg{width:18px;height:18px}
+.meet p{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+@media (max-width:520px){.fab{right:14px;bottom:14px}.fab-btn{width:56px;height:56px}.panel{bottom:70px}}
+</style>
+<div class="fab" id="fab">
+ <div class="panel" id="panel" role="dialog" aria-label="Contact Reem" aria-hidden="true">
+  <div class="panel-head"><div><b>Let's talk</b><span>Ask a question or get in touch.</span></div><button class="panel-x" type="button" id="panel-x" aria-label="Close">&times;</button></div>
+  <div class="tabs" role="tablist" aria-label="Contact options"><button type="button" class="tabb on" data-tab="ask" role="tab">Ask</button><button type="button" class="tabb" data-tab="contact" role="tab">Contact</button><button type="button" class="tabb" data-tab="meet" role="tab">Meeting</button></div>
+  <div class="panel-body">
+   <div class="pane show" id="pane-ask" role="tabpanel">
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+     <input id="q-input" type="text" placeholder="Ask about Reem's work" aria-label="Your question">
+     <button type="submit" aria-label="Send question">&#10148;</button>
+    </form>
+    <p class="note">Answers come from what is written on this site.</p>
+   </div>
+   <div class="pane" id="pane-contact" role="tabpanel">
+   <a class="pl g" href="https://wa.me/96170578475" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp<small>+961 70 578 475</small></span></a>
+   <a class="pl" href="tel:+96170578475"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call<small>+961 70 578 475</small></span></a>
+   <a class="pl" href="mailto:eng.reem.n.ahmad@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>eng.reem.n.ahmad@gmail.com</small></span></a>
+   </div>
+   <div class="pane" id="pane-meet" role="tabpanel">
+   <div class="meet">
+    <h4>Book a meeting</h4>
+    <label for="m-name">Your name</label><input id="m-name" type="text" autocomplete="name" placeholder="Your name">
+    <label for="m-topic">What is it about?</label>
+    <select id="m-topic"><option>A freelance project</option><option>A collaboration</option><option>A website or app idea</option><option>Something else</option></select>
+    <label for="m-when">Best day and time</label><input id="m-when" type="text" placeholder="For example, Tuesday afternoon">
+    <a class="send" id="m-send" href="https://wa.me/96170578475" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send on WhatsApp</a>
+    <p>This opens WhatsApp with your message already written. You can edit it before sending.</p>
+</div>
+  </div>
+ </div>
+ </div>
+ <button class="fab-btn" type="button" id="fab-btn" aria-label="Contact Reem" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>
+</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* typing words */
+(function(){
+ var el=document.getElementById('word');
+ var words=['web apps','mobile apps','APIs','dashboards','MyNursery'];
+ if(reduce){el.textContent=words[0];return}
+ var wi=0,ci=0,del=false;
+ function tick(){
+  var w=words[wi];
+  el.textContent=w.slice(0,ci);
+  var d=del?45:95;
+  if(!del&&ci===w.length){d=1500;del=true}
+  else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300}
+  else ci+=del?-1:1;
+  setTimeout(tick,d);
+ }
+ el.textContent='';tick();
+})();
+
+/* scroll reveal + code lines */
+(function(){
+ var rv=[].slice.call(document.querySelectorAll('.rv'));
+ var lines=[].slice.call(document.querySelectorAll('.ln'));
+ function showCode(){lines.forEach(function(l,i){setTimeout(function(){l.classList.add('show')},reduce?0:i*260)})}
+ if(!('IntersectionObserver' in window)||reduce){rv.forEach(function(e){e.classList.add('in')});showCode();return}
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+   if(!e.isIntersecting)return;
+   e.target.classList.add('in');
+   if(e.target.id==='code')showCode();
+   io.unobserve(e.target);
+  });
+ },{threshold:.18});
+ rv.forEach(function(e){io.observe(e)});
+})();
+
+/* copy email */
+document.getElementById('copy').addEventListener('click',function(){
+ var toast=document.getElementById('toast');
+ function ok(){toast.textContent='Email copied.'}
+ function fail(){toast.textContent='Could not copy. Select the address above instead.'}
+ try{navigator.clipboard.writeText('eng.reem.n.ahmad@gmail.com').then(ok,fail)}catch(e){fail()}
+});
+
+(function(){
+ var fab=document.getElementById('fab'),btn=document.getElementById('fab-btn'),panel=document.getElementById('panel');
+ function setOpen(o){fab.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);panel.setAttribute('aria-hidden',!o)}
+ btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!fab.classList.contains('open'))});
+ document.getElementById('panel-x').addEventListener('click',function(){setOpen(false);btn.focus()});
+ document.addEventListener('click',function(e){if(!fab.contains(e.target))setOpen(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fab.classList.contains('open')){setOpen(false);btn.focus()}});
+ var n=document.getElementById('m-name'),t=document.getElementById('m-topic'),w=document.getElementById('m-when'),a=document.getElementById('m-send');
+ function build(){
+  var msg='Hi Reem, '+(n.value.trim()?"I'm "+n.value.trim()+'. ':'')+"I'd like to talk about "+t.value.toLowerCase()+'.'+(w.value.trim()?' A good time for a meeting: '+w.value.trim()+'.':'');
+  a.href='https://wa.me/96170578475?text='+encodeURIComponent(msg);
+ }
+ [n,t,w].forEach(function(el){el.addEventListener('input',build);el.addEventListener('change',build)});build();
+})();
+
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tabb'));
+ tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.classList.toggle('on',x===b)});
+  ['ask','contact','meet'].forEach(function(n){document.getElementById('pane-'+n).classList.toggle('show',n===b.dataset.tab)});
+ })});
+ var WA='96170578475',MAIL='eng.reem.n.ahmad@gmail.com';
+ var log=document.getElementById('chat-log'),form=document.getElementById('chat-form'),inp=document.getElementById('q-input'),chips=document.getElementById('chips');
+ var KB=[
+  {id:'about',k:[' who ','about reem','about you','introduce','what do you do','who is','tell me about yourself','مين','عن ريم','نبذة','شو بتشتغل','عرفيني'],
+   en:'Reem is a full-stack developer. She builds web and mobile products, from the interface people use to the backend behind it.',
+   ar:'ريم مطوّرة Full-Stack. بتبني منتجات ويب وموبايل، من الواجهة اللي بيستخدمها الناس لحد النظام اللي وراها.'},
+  {id:'skills',k:['html','css','bootstrap','tailwind','design','ui','ux','requirements','client','soft skill','strength','git','skill','tech','stack','tool','framework','react','vue','next.js','nextjs','next js','laravel','native','mysql','database','frontend','front end','front-end','backend','back end','back-end','mobile','api','work with','know','مهارات','تقنيات','بتشتغل','بتعرف','لغات','فرونت','باك','موبايل','داتابيز','قاعدة'],
+   en:'Front end: HTML, CSS, JavaScript, React, Vue.js, Next.js, Bootstrap and Tailwind CSS. Back end: Laravel and API development. Mobile: React Native. Database: MySQL. Design: UI and UX. Engineering: requirements analysis, system design, clean code, debugging, Git and GitHub. Also understanding clients, working fast and smart, and teamwork.',
+   ar:'الواجهات: HTML وCSS وJavaScript وReact وVue.js وNext.js وBootstrap وTailwind CSS. السيرفر: Laravel وتطوير الـ API. الموبايل: React Native. قواعد البيانات: MySQL. التصميم: UI وUX. الهندسة: تحليل المتطلبات وتصميم الأنظمة وكود نظيف وdebugging وGit وGitHub. كمان فهم العميل والشغل بسرعة وذكاء والتعاون مع الفريق.'},
+  {id:'more',k:['more project','other project','what else','next project','مشاريع تانية','مشاريع أخرى','غير'],
+   en:'More projects are coming soon, including work in React, Next.js and React Native.',
+   ar:'في مشاريع تانية جاية قريباً، منها شغل بـ React وNext.js وReact Native.'},
+  {id:'taif',k:['graduation','taif','autism','autistic','doctor app','طيف','توحد','التوحد'],
+   en:'Taif is a platform for children with autism and their families. Doctors have their own app and parents have a parent app. Doctors set activities with clear steps for the child to apply, and there are videos and a community for families. It was a graduation project, built together with a team. Open it from the Projects section.',
+   ar:'طيف منصة للأطفال اللي عندهم توحد وأهاليهم. الدكاترة عندهم تطبيق خاص والأهالي عندهم تطبيق. الدكتور بيحط activities بخطوات واضحة للطفل يطبقها، وفي فيديوهات وكوميونيتي للأهالي. كان مشروع تخرج انبنى مع فريق. بتفتحيها من قسم Projects.'},
+  {id:'iedu',k:['iedu','scholarship','scholarships','turkey','turkish','cms','mermez','marmas','منحة','منح','تركيا','تركية'],
+   en:'iEdu is a platform for students looking for scholarships in Turkey, built for a Turkish company. It has a built-in CMS that gives the team full control of the website, backed by its own backend. It is still in progress.',
+   ar:'iEdu منصة للطلاب اللي بدهم منح دراسية بتركيا، انبنت لشركة تركية. فيها CMS بيعطي الفريق تحكم كامل بالموقع، مع باك اند خاص. لسا قيد الشغل.'},
+  {id:'project',k:['mynursery','nursery','project','portfolio','your work','her work','example','case study','ai writing','مشروع','مشاريع','نرسري','حضانة','أعمال','اعمال','شغلك'],
+   en:'MyNursery is a childcare platform developed at Bright Volcano and used in real nurseries. Parents follow their child\'s day in a parent app, and the nursery management has its own admin app. Notifications keep everything tracked moment by moment, including trips and events. Tap View project details in the Work section to see the screens.',
+   ar:'MyNursery منصة لرعاية الأطفال تطوّرت بشركة Bright Volcano ومستخدمة بحضانات حقيقية. الأهالي بيتابعوا يوم ولادهم بتطبيق خاص فيهن، والإدارة عندها تطبيق منفصل. الإشعارات بتخلي كل شي ينتتبع لحظة بلحظة، مع تتبع الرحلات والإيفنتات. اضغطي على View project details بقسم Work لتشوفي الشاشات.'},
+  {id:'hire',k:['freelance','hire','hiring','available','availability','collab','open to','work together','work with you','job','opportunit','متاح','فريلانس','توظيف','تعاون','شغل معك','أشتغل معك','اشتغل معك','بتقبلي','بتشتغلي'],
+   en:'Yes, Reem is open to freelance projects and collaborations. Message her on WhatsApp or by email to get started.',
+   ar:'أكيد، ريم متاحة لمشاريع فريلانس وتعاون. راسليها على واتساب أو إيميل لتبلشوا.'},
+  {id:'contact',k:['contact','email','e-mail','phone','whatsapp','number','reach','call','message','تواصل','ايميل','إيميل','واتساب','رقم','اتصال','كلم'],
+   en:'You can reach Reem on WhatsApp or by phone at <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">+961 70 578 475</a>, or by email at <a href="mailto:'+MAIL+'">'+MAIL+'</a>.',
+   ar:'فيك تتواصل مع ريم على واتساب أو اتصال: <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">+961 70 578 475</a>، أو إيميل: <a href="mailto:'+MAIL+'">'+MAIL+'</a>.'},
+  {id:'hi',k:['hello',' hi ',' hey ','good morning','good evening','مرحبا','أهلا','اهلا','هاي','سلام'],
+   en:"Hi! Ask me about Reem's skills, her MyNursery project, or how to reach her.",
+   ar:'أهلاً! اسألني عن مهارات ريم، أو مشروع MyNursery، أو كيف تتواصل معها.'},
+  {id:'thanks',k:['thanks','thank you','شكرا','شكراً','يسلمو'],en:"You're welcome!",ar:'العفو!'}
+ ];
+ var UNKNOWN=['price','cost',' rate','how much','salary',' fee','experience','years','location','where','based',' live',' cv','resume','education','degree',' age','how old','language do you speak','سعر','تكلفة','كم','خبرة','سنوات','وين','موقع','سيرة','شهادة','عمر'];
+ function norm(t){return ' '+t.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')+' '}
+ function nk(w){return w.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+ function hits(q,list){var n=0;list.forEach(function(w){if(q.indexOf(nk(w))>-1)n++});return n}
+ function answer(text){
+  var ar=/[\u0600-\u06FF]/.test(text),q=norm(text);
+  var best=null,bs=0;
+  KB.forEach(function(it){var sc=hits(q,it.k);if(sc>bs){bs=sc;best=it}});
+  var un=hits(q,UNKNOWN);
+  if(un>0&&un>=bs){best=null}
+  if(best)return {html:ar?best.ar:best.en,ar:ar};
+  var msg=encodeURIComponent("Hi Reem, I visited your portfolio and have a question: "+text);
+  return {ar:ar,html:ar?'هالمعلومة مش مكتوبة بالموقع بعد. فيك تسأل ريم مباشرة: <a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">افتح واتساب بسؤالك</a>.':"That is not on the site yet. You can ask Reem directly: <a href=\"https://wa.me/"+WA+"?text="+msg+"\" target=\"_blank\" rel=\"noopener\">open WhatsApp with your question</a>."};
+ }
+ function add(cls,html,rtl){var d=document.createElement('div');d.className='msg '+cls;if(rtl)d.dir='rtl';d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+ function ask(text){
+  text=text.trim();if(!text)return;
+  var m=document.createElement('div');m.className='msg me';m.textContent=text;if(/[\u0600-\u06FF]/.test(text))m.dir='rtl';log.appendChild(m);
+  var typing=add('bot','<span class="dots"><i></i><i></i><i></i></span>');
+  var r=answer(text);
+  setTimeout(function(){typing.remove();add('bot',r.html,r.ar)},reduceM?0:650);
+ }
+ var reduceM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ add('bot',"Hi! I'm Reem's site assistant. Ask me about her skills, her project, or how to reach her. You can write in English or Arabic.");
+ ['What do you work with?','Tell me about MyNursery','Are you available for freelance?','How can I contact you?'].forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.className='chip2';b.textContent=t;b.addEventListener('click',function(){ask(t)});chips.appendChild(b);
+ });
+ form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)});
+})();
+
+(function(){
+ var tabs=document.querySelectorAll('.wl-tabs button'),rows=document.querySelectorAll('.wl-row'),cur=document.querySelector('.wl-row:not([hidden])');
+ tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  rows.forEach(function(r){r.hidden=r.dataset.p!==b.dataset.t;if(!r.hidden){cur=r;r.scrollLeft=0}});
+ })});
+ function go(d){cur.scrollBy({left:d*250,behavior:'smooth'})}
+ document.getElementById('wl-prev').onclick=function(){go(-1)};
+ document.getElementById('wl-next').onclick=function(){go(1)};
+ var lb=document.getElementById('lb'),li=document.getElementById('lb-img');
+ document.querySelectorAll('.shot').forEach(function(b){b.addEventListener('click',function(){var im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('on');document.getElementById('lb-x').focus()})});
+ function close(){lb.classList.remove('on')}
+ lb.addEventListener('click',close);
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on')){close();e.stopImmediatePropagation()}});
+})();
+
+
+(function(){
+ var cur=document.getElementById('tfr1');
+ document.getElementById('tf-prev').onclick=function(){cur.scrollBy({left:-250,behavior:'smooth'})};
+ document.getElementById('tf-next').onclick=function(){cur.scrollBy({left:250,behavior:'smooth'})};
+})();
+(function(){
+ var last=null;
+ function wire(id){
+  var o=document.getElementById(id),op=document.getElementById(id+'-open'),card=document.getElementById(id+'-card');
+  function open(){last=document.activeElement;o.hidden=false;o.scrollTop=0;document.body.style.overflow='hidden';document.getElementById(id+'-close').focus()}
+  function shut(){o.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
+  op.addEventListener('click',function(e){e.stopPropagation();open()});
+  card.addEventListener('click',open);
+  document.getElementById(id+'-close').addEventListener('click',shut);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden&&!document.getElementById('lb').classList.contains('on'))shut()});
+ }
+ wire('mn');wire('tf');wire('ie');
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!0||b===!1)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
